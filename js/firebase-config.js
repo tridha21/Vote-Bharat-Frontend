@@ -11,7 +11,7 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-aut
 import { getFirestore } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAoodXOxwpuTKHFosdkoU7GYgdtoXFEjZ0",
+  apiKey: "xxxxxxxxxx",
   authDomain: "vote-9d6a1.firebaseapp.com",
   projectId: "vote-9d6a1",
   storageBucket: "vote-9d6a1.firebasestorage.app",
