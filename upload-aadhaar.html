@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Aadhaar DB — VoteBharat</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/upload-aadhaar.css">
+</head>
+<body class="dashboard-page">
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-vote-yea"></i> VoteBharat <span class="admin-tag">Admin</span></div>
+    <div class="nav-links">
+      <a href="admin-panel.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Admin Panel</a>
+      <button onclick="logoutUser()" class="btn btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <h1><i class="fa-solid fa-file-arrow-up"></i> Upload Aadhaar Database</h1>
+      <p>Import valid Aadhaar numbers with State & District from a CSV file</p>
+    </div>
+
+    <!-- CSV Format Guide -->
+    <div class="admin-section">
+      <h2><i class="fa-solid fa-table"></i> CSV Format</h2>
+      <p style="color:var(--text-muted); margin-bottom:16px;">Your CSV file must have exactly these 3 columns:</p>
+      <div class="csv-preview">
+        <div class="csv-header">
+          <span>aadhaar</span>
+          <span>state</span>
+          <span>district</span>
+        </div>
+        <div class="csv-row"><span>123456789012</span><span>Odisha</span><span>Khurda</span></div>
+        <div class="csv-row"><span>234567890123</span><span>Odisha</span><span>Cuttack</span></div>
+        <div class="csv-row"><span>345678901234</span><span>Maharashtra</span><span>Pune</span></div>
+      </div>
+      <a href="#" onclick="downloadSample()" class="btn btn-outline" style="margin-top:16px;"><i class="fa-solid fa-file-arrow-down"></i> Download Sample CSV</a>
+    </div>
+
+    <!-- Upload Section -->
+    <div class="admin-section">
+      <h2><i class="fa-solid fa-cloud-arrow-up"></i> Upload CSV File</h2>
+      <div id="upload-error" class="alert alert-error" style="display:none;"></div>
+      <div id="upload-success" class="alert alert-success" style="display:none;"></div>
+
+      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('csv-file').click()">
+        <div class="upload-icon"></div>
+        <p>Click to select CSV file</p>
+        <small>Only .csv files accepted</small>
+        <input type="file" id="csv-file" accept=".csv" style="display:none;" onchange="previewCSV(event)"/>
+      </div>
+
+      <!-- Preview Table -->
+      <div id="preview-section" style="display:none; margin-top:24px;">
+        <h3 style="margin-bottom:12px;"><i class="fa-solid fa-eye"></i> Preview <span id="preview-count"></span></h3>
+        <div style="overflow-x:auto;">
+          <table class="admin-table" id="preview-table">
+            <thead><tr><th>#</th><th>Aadhaar</th><th>State</th><th>District</th><th>Status</th></tr></thead>
+            <tbody id="preview-tbody"></tbody>
+          </table>
+        </div>
+        <div id="validation-summary" style="margin-top:12px;"></div>
+        <button onclick="uploadToDB()" class="btn btn-primary" id="upload-btn" style="margin-top:16px;">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Upload to Database
+        </button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-section">
+      <h2><i class="fa-solid fa-database"></i> Aadhaar Database Stats</h2>
+      <div class="admin-stats">
+        <div class="stat-card"><span id="total-aadhaar">-</span><label>Total Records</label></div>
+        <div class="stat-card"><span id="used-aadhaar">-</span><label>Registered Voters</label></div>
+        <div class="stat-card"><span id="unused-aadhaar">-</span><label>Unused</label></div>
+      </div>
+      <button onclick="loadStats()" class="btn btn-outline" style="margin-top:8px;"><i class="fa-solid fa-rotate-right"></i> Refresh Stats</button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/upload-aadhaar.js"></script>
+</body>
+</html>

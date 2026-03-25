@@ -1,0 +1,108 @@
+/* Step indicator */
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 28px;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--surface2);
+      border: 2px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 1rem;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .step span {
+      position: absolute;
+      bottom: -20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      white-space: nowrap;
+      color: var(--text-muted);
+    }
+    .step.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .step.active span { color: var(--primary); }
+    .step.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .step-line {
+      flex: 1;
+      height: 2px;
+      background: var(--border);
+      margin: 0 8px;
+      margin-bottom: 16px;
+    }
+    .step-line.active { background: var(--primary); }
+
+    /* OTP info box */
+    .otp-info {
+      background: rgba(99,102,241,0.1);
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .otp-info strong { color: var(--text); }
+
+    /* OTP input */
+    .otp-input {
+      font-size: 1.8rem !important;
+      letter-spacing: 0.5rem;
+      text-align: center;
+      font-weight: 700;
+      font-family: var(--font-heading) !important;
+    }
+
+    /* Timer */
+    .otp-timer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+    .otp-timer span {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Aadhaar verified box */
+    .aadhaar-verified-box {
+      background: rgba(16,185,129,0.1);
+      border: 1px solid rgba(16,185,129,0.3);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+    .aadhaar-location {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+    .aadhaar-location strong { color: var(--text); }

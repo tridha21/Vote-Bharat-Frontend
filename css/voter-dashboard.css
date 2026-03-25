@@ -1,0 +1,7 @@
+.candidate-avatar.symbol {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }

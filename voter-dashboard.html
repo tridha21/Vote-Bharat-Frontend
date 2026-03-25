@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Voter Dashboard — VoteBharat</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/voter-dashboard.css">
+</head>
+<body class="dashboard-page">
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-vote-yea"></i> VoteBharat</div>
+    <div class="nav-links">
+      <span id="user-name" class="nav-user"> Loading...</span>
+      <a href="results.html" class="btn btn-outline"><i class="fa-solid fa-chart-pie"></i> Results</a>
+      <button onclick="logoutUser()" class="btn btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <h1>Voter Dashboard</h1>
+      <p>Select an active election below to cast your vote</p>
+    </div>
+
+    <!-- Pending approval banner -->
+    <div id="pending-banner" class="pending-banner" style="display:none;">
+      <div class="pending-icon">⏳</div>
+      <div>
+        <strong>Account Pending Approval</strong>
+        <p>Your account is waiting for admin approval. You will be able to vote once approved.</p>
+      </div>
+    </div>
+
+    <div id="loading" class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i> Loading elections...</div>
+    <div id="no-elections" class="empty-state" style="display:none;">
+      <div class="empty-icon"><i class="fa-solid fa-vote-yea"></i></div>
+      <h3>No Active Elections</h3>
+      <p>There are no elections running right now. Check back later!</p>
+    </div>
+    <div id="elections-list" class="elections-grid"></div>
+  </div>
+
+  <!-- Vote Modal -->
+  <div id="vote-modal" class="modal-overlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-election-title">Cast Your Vote</h3>
+        <button onclick="closeModal()" class="modal-close"></button>
+      </div>
+      <p class="modal-sub">Select one candidate. This cannot be undone.</p>
+      <div id="candidates-list" class="candidates-list"></div>
+      <div id="vote-error" class="alert alert-error" style="display:none;"></div>
+      <button onclick="submitVote()" class="btn btn-primary btn-full" id="vote-btn"><i class="fa-solid fa-check-to-slot"></i> Submit Vote</button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/voter-dashboard.js"></script>
+</body>
+</html>

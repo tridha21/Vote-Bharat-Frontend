@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Results — VoteBharat</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="dashboard-page">
+  <nav class="navbar">
+    <div class="logo"><i class="fa-solid fa-vote-yea"></i> VoteBharat</div>
+    <div class="nav-links">
+      <a href="voter-dashboard.html" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+      <button onclick="logoutUser()" class="btn btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <div class="dashboard-header"><h1><i class="fa-solid fa-chart-pie"></i> Live Results</h1><p>Real-time vote counts for all elections</p></div>
+    <div id="loading" class="loading-state"><i class="fa-solid fa-spinner fa-spin"></i> Loading results...</div>
+    <div id="no-results" class="empty-state" style="display:none;">
+      <div class="empty-icon"></div>
+      <h3>No Results Yet</h3>
+      <p>No elections or votes yet.</p>
+    </div>
+    <div id="results-container"></div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

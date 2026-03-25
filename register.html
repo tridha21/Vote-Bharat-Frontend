@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register — VoteBharat</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/register.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+    <div class="auth-card">
+      <div class="auth-logo"><i class="fa-solid fa-vote-yea"></i> VoteBharat</div>
+      <h2>Create Account</h2>
+      <p class="auth-sub">Register to participate in elections</p>
+
+      <div id="error-msg" class="alert alert-error" style="display:none;"></div>
+      <div id="success-msg" class="alert alert-success" style="display:none;"></div>
+
+      <!--  -->
+      <!-- STEP 1: Registration Form          -->
+      <!--  -->
+      <div id="step-register">
+        <div class="step-indicator">
+          <div class="step active">1<span>Details</span></div>
+          <div class="step-line"></div>
+          <div class="step">2<span>Verify OTP</span></div>
+        </div>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="name" placeholder="Your full name" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Min 6 characters" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Aadhaar Number</label>
+          <input type="text" id="aadhaar" placeholder="12-digit Aadhaar number" class="form-input" maxlength="12"/>
+          <small style="color:var(--text-muted); font-size:0.78rem;">Used to prevent duplicate registrations</small>
+        </div>
+
+        <!-- Auto-detected from Aadhaar DB -->
+        <div id="aadhaar-info" style="display:none;" class="aadhaar-verified-box">
+          <span><i class="fa-solid fa-circle-check"></i> Aadhaar Verified</span>
+          <div class="aadhaar-location">
+            <i class="fa-solid fa-location-dot"></i> State: <strong id="detected-state"></strong> &nbsp;|&nbsp; District: <strong id="detected-district"></strong>
+          </div>
+        </div>
+
+        <button onclick="sendOTP()" class="btn btn-primary btn-full" id="send-otp-btn">
+          <i class="fa-solid fa-paper-plane"></i> Send OTP to Email
+        </button>
+        <p class="auth-switch">Already have an account? <a href="login.html">Login here</a></p>
+      </div>
+
+      <!--  -->
+      <!-- STEP 2: OTP Verification           -->
+      <!--  -->
+      <div id="step-otp" style="display:none;">
+        <div class="step-indicator">
+          <div class="step done">1<span>Details</span></div>
+          <div class="step-line active"></div>
+          <div class="step active">2<span>Verify OTP</span></div>
+        </div>
+
+        <div class="otp-info">
+          <i class="fa-solid fa-envelope"></i> OTP sent to <strong id="otp-email-display"></strong>
+        </div>
+
+        <div class="form-group" style="margin-top:20px;">
+          <label>Enter 6-digit OTP</label>
+          <input type="text" id="otp-input" placeholder="e.g. 847392" class="form-input otp-input" maxlength="6"/>
+        </div>
+
+        <div class="otp-timer">
+          <i class="fa-regular fa-clock"></i> OTP expires in <span id="timer">5:00</span>
+        </div>
+
+        <button onclick="verifyOTP()" class="btn btn-primary btn-full" id="verify-btn">
+          <i class="fa-solid fa-circle-check"></i> Verify & Create Account
+        </button>
+
+        <button onclick="resendOTP()" class="btn btn-outline btn-full" id="resend-btn" style="margin-top:10px; display:none;">
+          <i class="fa-solid fa-rotate-right"></i> Resend OTP
+        </button>
+
+        <button onclick="goBack()" class="btn btn-ghost btn-full" style="margin-top:8px;">
+          <i class="fa-solid fa-arrow-left"></i> Back to edit details
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Firebase -->
+  <!-- EmailJS -->
+  <script src="js/api.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
