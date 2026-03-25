@@ -69,4 +69,4 @@ git clone https://github.com/tridha21/Vote-Bharat-Frontend.git
 
 ## 👩‍💻 Author
 
-Tridha
+Tridha Chand
