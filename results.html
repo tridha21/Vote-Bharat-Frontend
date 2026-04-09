@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
@@ -31,5 +31,459 @@
 
   <script src="js/api.js"></script>
   <script src="js/results.js"></script>
+</body>
+</html>
+
+new code starts from here -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Election Results — VoteBharat | चुनाव परिणाम</title>
+  <link rel="stylesheet" href="css/theme.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <style>
+    body { background: var(--bg); min-height: 100vh; }
+
+    /* Gov strip */
+    .gov-strip {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: rgba(255,255,255,0.8); text-align: center;
+      padding: 7px 20px; font-size: 0.78rem; letter-spacing: 0.07em;
+    }
+    .gov-strip i { margin: 0 6px; color: var(--gold-light); }
+
+    /* Header */
+    .gov-header {
+      background: #fff; border-bottom: 3px solid var(--gold);
+      padding: 12px 40px; display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .header-left { display: flex; align-items: center; gap: 18px; }
+    .emblem-wrap { width: 68px; height: 68px; }
+    .header-text { border-left: 2px solid var(--border); padding-left: 16px; }
+    .h-hindi { font-family: 'Tiro Devanagari Hindi', serif; font-size: 1rem; color: var(--primary); }
+    .h-title { font-family: 'Yatra One', cursive; font-size: 1.5rem; color: var(--primary); }
+    .h-sub { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .flag-inline { height: 44px; width: auto; }
+
+    /* Tricolor */
+    .tricolor-bar { height: 5px; background: linear-gradient(to right, #FF9933 33.3%, #fff 33.3% 66.6%, #138808 66.6%); }
+
+    /* Navbar */
+    .main-nav {
+      background: linear-gradient(135deg, #1A237E 0%, #0D1657 100%);
+      padding: 0 40px; display: flex; align-items: center; gap: 4px;
+      box-shadow: 0 2px 12px rgba(26,35,126,0.3); position: relative;
+    }
+    .main-nav::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(to right, #FF9933, #C8962E, #138808);
+    }
+    .nav-link {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      padding: 14px 18px; font-size: 0.88rem; font-weight: 500;
+      display: flex; align-items: center; gap: 7px;
+      border-bottom: 3px solid transparent; transition: all 0.2s;
+    }
+    .nav-link:hover, .nav-link.active { color: #F5C842; border-bottom-color: #F5C842; background: rgba(255,255,255,0.07); }
+    .nav-spacer { flex: 1; }
+    .btn-logout {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.8); padding: 7px 14px; border-radius: 6px;
+      font-size: 0.83rem; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    }
+    .btn-logout:hover { background: rgba(198,40,40,0.3); color: #fff; }
+
+    /* Hero */
+    .hero-banner {
+      background: linear-gradient(135deg, #1A237E 0%, #0D1657 55%, #0D3D1A 100%);
+      padding: 44px 40px; text-align: center; color: #fff;
+      position: relative; overflow: hidden;
+    }
+    .hero-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M0 0h40v40H0z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-wheel {
+      position: absolute; opacity: 0.05;
+      animation: slowRotate 90s linear infinite; pointer-events: none;
+    }
+    .hero-wheel-l { left: -60px; top: -60px; width: 240px; }
+    .hero-wheel-r { right: -60px; bottom: -60px; width: 200px; animation-direction: reverse; }
+    @keyframes slowRotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      padding: 5px 14px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 14px;
+    }
+    .hero-badge i { color: var(--gold-light); }
+    .hero-banner h2 { font-family: 'Yatra One', cursive; font-size: 2rem; margin-bottom: 6px; }
+    .hero-banner h2 span { color: var(--gold-light); }
+    .hero-banner p { color: rgba(255,255,255,0.7); font-size: 0.97rem; }
+
+    /* Content */
+    .content-wrap { max-width: 1050px; margin: 0 auto; padding: 36px 24px; }
+
+    .s-title {
+      font-family: 'Yatra One', cursive; font-size: 1.35rem; color: var(--primary);
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .s-title::before {
+      content: ''; width: 5px; height: 28px;
+      background: linear-gradient(to bottom, var(--saffron), var(--gold));
+      border-radius: 3px; flex-shrink: 0;
+    }
+
+    /* Result section card */
+    .result-card {
+      background: #fff; border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden; margin-bottom: 28px;
+      box-shadow: 0 4px 20px rgba(26,35,126,0.08);
+    }
+
+    .rc-top { height: 6px; background: linear-gradient(to right, var(--saffron-light), var(--gold), var(--primary), var(--india-green)); }
+
+    .rc-header {
+      padding: 22px 28px 18px;
+      background: linear-gradient(135deg, rgba(26,35,126,0.03) 0%, rgba(255,107,0,0.02) 100%);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    }
+
+    .rc-title { font-family: 'Yatra One', cursive; font-size: 1.25rem; color: var(--primary); margin-bottom: 4px; }
+    .rc-meta { font-size: 0.85rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+
+    .winner-badge {
+      display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #FFF8DC, #FFF3B0);
+      border: 1px solid rgba(200,150,46,0.4);
+      padding: 8px 16px; border-radius: 25px;
+      font-size: 0.85rem; font-weight: 700; color: #7B5800;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .winner-badge i { color: var(--gold); }
+
+    .rc-body { padding: 24px 28px; display: grid; grid-template-columns: 1fr 280px; gap: 32px; align-items: center; }
+
+    /* Bars */
+    .result-bars { display: flex; flex-direction: column; gap: 14px; }
+    .rb-row { display: flex; flex-direction: column; gap: 5px; }
+    .rb-label { display: flex; align-items: center; gap: 8px; }
+    .rb-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .rb-name { font-weight: 700; font-size: 0.92rem; color: var(--text); }
+    .rb-party { font-size: 0.78rem; color: var(--text-muted); margin-left: auto; }
+    .rb-track { height: 12px; background: var(--surface2); border-radius: 6px; overflow: hidden; }
+    .rb-fill { height: 100%; border-radius: 6px; transition: width 1s ease; }
+    .rb-pct { font-size: 0.82rem; color: var(--text-muted); text-align: right; }
+
+    /* Chart */
+    .result-chart-wrap { display: flex; align-items: center; justify-content: center; }
+    .result-chart-wrap canvas { max-width: 100%; }
+
+    /* Status badges */
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 12px; font-size: 0.76rem; font-weight: 600;
+    }
+    .badge-active { background: var(--india-green-pale); color: var(--success); }
+    .badge-upcoming { background: var(--gold-pale); color: #7B5800; }
+    .badge-ended { background: #F5F5F5; color: #757575; }
+
+    /* Loading / empty */
+    .loading-shimmer { background: linear-gradient(90deg, #f0ead0 25%, #e8dfc8 50%, #f0ead0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 8px; }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .skel { height: 18px; margin-bottom: 10px; }
+
+    .empty-state { text-align: center; padding: 60px 20px; background: #fff; border-radius: 16px; border: 1px solid var(--border); }
+    .empty-icon { width: 80px; height: 80px; border-radius: 50%; background: var(--saffron-pale); color: var(--saffron); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 16px; }
+    .empty-state h3 { font-family: 'Yatra One', cursive; color: var(--primary); font-size: 1.3rem; margin-bottom: 8px; }
+    .empty-state p { color: var(--text-muted); }
+
+    /* Footer strip */
+    .folk-footer-strip {
+      height: 16px;
+      background: repeating-linear-gradient(90deg, var(--saffron-light) 0, var(--saffron-light) 8px, var(--gold) 8px, var(--gold) 16px, var(--primary) 16px, var(--primary) 24px, var(--india-green) 24px, var(--india-green) 32px);
+      opacity: 0.45;
+    }
+
+    @media (max-width: 768px) {
+      .rc-body { grid-template-columns: 1fr; }
+      .result-chart-wrap { max-width: 220px; margin: 0 auto; }
+      .rc-header { flex-direction: column; }
+      .gov-header { padding: 10px 16px; }
+      .main-nav { padding: 0 12px; overflow-x: auto; }
+      .content-wrap { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="gov-strip">
+  <i class="fa-solid fa-om"></i>
+  भारत निर्वाचन आयोग — Election Commission of India
+  <i class="fa-solid fa-om"></i>
+</div>
+
+<div class="gov-header">
+  <div class="header-left">
+    <div class="emblem-wrap">
+      <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="40" cy="40" r="38" fill="none" stroke="#C8962E" stroke-width="2"/>
+        <ellipse cx="28" cy="28" rx="9" ry="12" fill="#1A237E" opacity="0.8"/>
+        <ellipse cx="52" cy="28" rx="9" ry="12" fill="#1A237E" opacity="0.8"/>
+        <circle cx="28" cy="20" r="5" fill="#1A237E"/>
+        <circle cx="52" cy="20" r="5" fill="#1A237E"/>
+        <ellipse cx="28" cy="21" rx="7" ry="4" fill="#C8962E" opacity="0.6"/>
+        <ellipse cx="52" cy="21" rx="7" ry="4" fill="#C8962E" opacity="0.6"/>
+        <rect x="22" y="40" width="36" height="5" rx="2" fill="#C8962E"/>
+        <circle cx="40" cy="42" r="3" fill="none" stroke="#1A237E" stroke-width="1.5"/>
+        <line x1="40" y1="39" x2="40" y2="45" stroke="#1A237E" stroke-width="1"/>
+        <line x1="37" y1="42" x2="43" y2="42" stroke="#1A237E" stroke-width="1"/>
+        <rect x="18" y="45" width="44" height="4" rx="2" fill="#C8962E" opacity="0.6"/>
+        <path d="M30 52 Q40 45 50 52 Q40 58 30 52Z" fill="#C8962E" opacity="0.5"/>
+        <text x="40" y="70" text-anchor="middle" font-family="serif" font-size="5" fill="#1A237E" opacity="0.6">सत्यमेव जयते</text>
+      </svg>
+    </div>
+    <div class="header-text">
+      <div class="h-hindi">भारत सरकार</div>
+      <div class="h-title">VoteBharat</div>
+      <div class="h-sub">चुनाव परिणाम — Election Results</div>
+    </div>
+  </div>
+  <div>
+    <svg class="flag-inline" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg">
+      <rect width="90" height="20" fill="#FF9933"/>
+      <rect y="20" width="90" height="20" fill="#fff"/>
+      <rect y="40" width="90" height="20" fill="#138808"/>
+      <circle cx="45" cy="30" r="8" fill="none" stroke="#000080" stroke-width="1"/>
+      <circle cx="45" cy="30" r="1.5" fill="#000080"/>
+      <g stroke="#000080" stroke-width="0.5">
+        <line x1="45" y1="22" x2="45" y2="38"/>
+        <line x1="37" y1="30" x2="53" y2="30"/>
+        <line x1="39.3" y1="24.3" x2="50.7" y2="35.7"/>
+        <line x1="50.7" y1="24.3" x2="39.3" y2="35.7"/>
+        <line x1="37.7" y1="26.3" x2="52.3" y2="33.7"/>
+        <line x1="52.3" y1="26.3" x2="37.7" y2="33.7"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="tricolor-bar"></div>
+
+<nav class="main-nav">
+  <a href="voter-dashboard.html" class="nav-link">
+    <i class="fa-solid fa-house"></i> Dashboard
+  </a>
+  <a href="results.html" class="nav-link active">
+    <i class="fa-solid fa-chart-pie"></i> Election Results
+  </a>
+  <div class="nav-spacer"></div>
+  <button class="btn-logout" onclick="logoutUser()">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+  </button>
+</nav>
+
+<div class="hero-banner">
+  <svg class="hero-wheel hero-wheel-l" viewBox="0 0 200 200" fill="white">
+    <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="18" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="100" cy="100" r="7" fill="currentColor"/>
+    <line x1="100" y1="100" x2="100" y2="5" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="173.2" y2="40" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="195" y2="100" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="173.2" y2="160" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="100" y2="195" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="26.8" y2="160" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="5" y2="100" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="26.8" y2="40" stroke="currentColor" stroke-width="2"/>
+  </svg>
+  <svg class="hero-wheel hero-wheel-r" viewBox="0 0 200 200" fill="white">
+    <circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="100" cy="100" r="65" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    <circle cx="100" cy="100" r="18" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="100" cy="100" r="7" fill="currentColor"/>
+    <line x1="100" y1="100" x2="100" y2="5" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="195" y2="100" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="100" y2="195" stroke="currentColor" stroke-width="2"/>
+    <line x1="100" y1="100" x2="5" y2="100" stroke="currentColor" stroke-width="2"/>
+  </svg>
+
+  <div class="hero-badge"><i class="fa-solid fa-chart-bar"></i> Live &amp; Final Results</div>
+  <h2>Election <span>Results</span></h2>
+  <p style="font-family:'Tiro Devanagari Hindi',serif;font-size:1rem;opacity:0.8;margin-bottom:4px;">चुनाव परिणाम — लोकतंत्र की आवाज़</p>
+  <p>Real-time vote counts across all constituencies</p>
+</div>
+
+<div class="content-wrap">
+  <div class="s-title">
+    <i class="fa-solid fa-trophy" style="color:var(--gold);"></i>
+    All Election Results
+    <span style="font-family:'Tiro Devanagari Hindi',serif;font-size:0.9rem;color:var(--text-muted);font-weight:400;">— सभी चुनाव परिणाम</span>
+  </div>
+
+  <div id="loading">
+    <div class="result-card">
+      <div class="rc-top"></div>
+      <div style="padding:24px 28px;">
+        <div class="skel loading-shimmer" style="width:55%;height:22px;margin-bottom:14px;"></div>
+        <div class="skel loading-shimmer" style="width:35%;height:14px;"></div>
+        <div style="margin-top:20px;display:flex;flex-direction:column;gap:12px;">
+          <div class="skel loading-shimmer" style="height:16px;width:80%;"></div>
+          <div class="skel loading-shimmer" style="height:16px;width:65%;"></div>
+          <div class="skel loading-shimmer" style="height:16px;width:72%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="results-container"></div>
+  <div id="no-results" class="empty-state" style="display:none;">
+    <div class="empty-icon"><i class="fa-solid fa-chart-pie"></i></div>
+    <h3>No Results Yet</h3>
+    <p>Election results will appear here once voting begins.</p>
+  </div>
+</div>
+
+<div class="folk-footer-strip"></div>
+<footer style="background:var(--primary-dark);color:rgba(255,255,255,0.6);text-align:center;padding:14px;font-size:0.78rem;">
+  &copy; 2025 <span style="color:var(--gold-light);">VoteBharat</span> — चुनाव परिणाम | Election Results | जय हिन्द 🇮🇳
+</footer>
+
+<script src="js/api.js"></script>
+<script>
+const COLORS = ['#E65100','#1565C0','#2E7D32','#6A1B9A','#C62828','#00695C','#F57F17','#1A237E'];
+
+document.addEventListener('DOMContentLoaded', async () => {
+  if (!requireAuth()) return;
+  loadResults();
+});
+
+async function loadResults() {
+  const loadingEl   = document.getElementById('loading');
+  const noEl        = document.getElementById('no-results');
+  const container   = document.getElementById('results-container');
+
+  try {
+    const res       = await apiFetch('/elections');
+    const elections = res.data || [];
+    loadingEl.style.display = 'none';
+
+    if (elections.length === 0) { noEl.style.display = 'block'; return; }
+
+    for (const election of elections) {
+      const detail     = (await apiFetch(`/elections/${election.id}`)).data;
+      const candidates = detail.candidates || [];
+      if (candidates.length === 0) continue;
+
+      const totalVotes = candidates.reduce((sum, c) => sum + (c.voteCount || 0), 0);
+      const winner     = candidates.reduce((a, b) => (a.voteCount||0) > (b.voteCount||0) ? a : b);
+
+      const status = detail.status || 'UPCOMING';
+      let statusBadge = `<span class="status-badge badge-upcoming"><i class="fa-regular fa-clock"></i> Upcoming</span>`;
+      if (status === 'ACTIVE') statusBadge = `<span class="status-badge badge-active"><i class="fa-solid fa-circle" style="font-size:0.6rem;"></i> Live</span>`;
+      if (status === 'ENDED')  statusBadge = `<span class="status-badge badge-ended"><i class="fa-solid fa-flag-checkered"></i> Final</span>`;
+
+      const barsHtml = candidates.map((c, i) => {
+        const pct = totalVotes > 0 ? Math.round((c.voteCount||0)/totalVotes*100) : 0;
+        return `<div class="rb-row">
+          <div class="rb-label">
+            <div class="rb-dot" style="background:${COLORS[i%COLORS.length]};"></div>
+            <div class="rb-name">${c.name}</div>
+            <div class="rb-party">${c.party||'Independent'}</div>
+          </div>
+          <div class="rb-track">
+            <div class="rb-fill" style="width:0%;background:${COLORS[i%COLORS.length]};" data-pct="${pct}"></div>
+          </div>
+          <div class="rb-pct">${c.voteCount||0} votes (${pct}%)</div>
+        </div>`;
+      }).join('');
+
+      const section = document.createElement('div');
+      section.className = 'result-card';
+      section.innerHTML = `
+        <div class="rc-top"></div>
+        <div class="rc-header">
+          <div>
+            <div class="rc-title">${detail.title} ${statusBadge}</div>
+            <div class="rc-meta">
+              <i class="fa-solid fa-users" style="color:var(--gold);"></i>
+              Total Votes: <strong>${totalVotes}</strong>
+            </div>
+          </div>
+          ${totalVotes > 0 ? `<div class="winner-badge"><i class="fa-solid fa-trophy"></i> Leading: ${winner.name}</div>` : ''}
+        </div>
+        <div class="rc-body">
+          <div class="result-bars">${barsHtml}</div>
+          <div class="result-chart-wrap">
+            <canvas id="chart-${election.id}" width="240" height="240"></canvas>
+          </div>
+        </div>`;
+      container.appendChild(section);
+
+      // Animate bars
+      setTimeout(() => {
+        section.querySelectorAll('.rb-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+      }, 100);
+
+      // Chart
+      if (totalVotes > 0) {
+        new Chart(document.getElementById(`chart-${election.id}`).getContext('2d'), {
+          type: 'doughnut',
+          data: {
+            labels: candidates.map(c => c.name),
+            datasets: [{
+              data: candidates.map(c => c.voteCount || 0),
+              backgroundColor: candidates.map((_, i) => COLORS[i%COLORS.length]),
+              borderWidth: 3,
+              borderColor: '#fff',
+            }]
+          },
+          options: {
+            responsive: false,
+            cutout: '60%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  color: '#6B5744',
+                  font: { family: 'DM Sans', size: 11 },
+                  padding: 12
+                }
+              }
+            }
+          }
+        });
+      } else {
+        document.getElementById(`chart-${election.id}`).parentElement.innerHTML =
+          `<div style="text-align:center;color:var(--text-muted);font-size:0.88rem;padding:20px;">
+            <i class="fa-regular fa-clock" style="font-size:2rem;margin-bottom:8px;display:block;color:var(--border);"></i>
+            No votes yet
+          </div>`;
+      }
+    }
+
+    if (container.children.length === 0) noEl.style.display = 'block';
+  } catch (err) {
+    loadingEl.innerHTML = `<div class="empty-state">
+      <div class="empty-icon" style="background:#FFF3F3;color:var(--danger);"><i class="fa-solid fa-triangle-exclamation"></i></div>
+      <h3>Error Loading Results</h3><p>${err.message}</p>
+    </div>`;
+  }
+}
+</script>
 </body>
 </html>

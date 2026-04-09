@@ -6,7 +6,7 @@
   <title>Register — VoteBharat</title>
   <link rel="stylesheet" href="css/style.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
   <link rel="stylesheet" href="css/register.css">
 </head>
 <body class="auth-page">
@@ -21,9 +21,6 @@
       <div id="error-msg" class="alert alert-error" style="display:none;"></div>
       <div id="success-msg" class="alert alert-success" style="display:none;"></div>
 
-      <!--  -->
-      <!-- STEP 1: Registration Form          -->
-      <!--  -->
       <div id="step-register">
         <div class="step-indicator">
           <div class="step active">1<span>Details</span></div>
@@ -49,12 +46,9 @@
           <small style="color:var(--text-muted); font-size:0.78rem;">Used to prevent duplicate registrations</small>
         </div>
 
-        <!-- Auto-detected from Aadhaar DB -->
+
         <div id="aadhaar-info" style="display:none;" class="aadhaar-verified-box">
           <span><i class="fa-solid fa-circle-check"></i> Aadhaar Verified</span>
-          <div class="aadhaar-location">
-            <i class="fa-solid fa-location-dot"></i> State: <strong id="detected-state"></strong> &nbsp;|&nbsp; District: <strong id="detected-district"></strong>
-          </div>
         </div>
 
         <button onclick="sendOTP()" class="btn btn-primary btn-full" id="send-otp-btn">
@@ -63,9 +57,7 @@
         <p class="auth-switch">Already have an account? <a href="login.html">Login here</a></p>
       </div>
 
-      <!--  -->
-      <!-- STEP 2: OTP Verification           -->
-      <!--  -->
+
       <div id="step-otp" style="display:none;">
         <div class="step-indicator">
           <div class="step done">1<span>Details</span></div>
@@ -87,7 +79,7 @@
         </div>
 
         <button onclick="verifyOTP()" class="btn btn-primary btn-full" id="verify-btn">
-          <i class="fa-solid fa-circle-check"></i> Verify & Create Account
+          <i class="fa-solid fa-circle-check"></i> Verify OTP
         </button>
 
         <button onclick="resendOTP()" class="btn btn-outline btn-full" id="resend-btn" style="margin-top:10px; display:none;">
@@ -99,11 +91,11 @@
         </button>
       </div>
 
+
+
     </div>
   </div>
 
-  <!-- Firebase -->
-  <!-- EmailJS -->
   <script src="js/api.js"></script>
   <script src="js/register.js"></script>
 </body>

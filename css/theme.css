@@ -1,0 +1,430 @@
+/* ═══════════════════════════════════════════════════════════
+   VoteBharat — Indian Cultural Theme
+   Inspired by: Madhubani art, Warli patterns, Rangoli, 
+   Mughal architecture, Konark wheel motifs
+   ═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Yatra+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif:wght@400;600;700&display=swap');
+
+:root {
+  /* Indian Tricolor + Earth Palette */
+  --saffron:       #FF6B00;
+  --saffron-light: #FF9933;
+  --saffron-pale:  #FFF3E8;
+  --india-green:   #138808;
+  --india-green-light: #1aad0a;
+  --india-green-pale:  #E8F5E5;
+  --ashoka-blue:   #000080;
+  --ashoka-chakra: #1A237E;
+  --gold:          #C8962E;
+  --gold-light:    #F5C842;
+  --gold-pale:     #FFF8E7;
+  --crimson:       #B71C1C;
+  --maroon:        #7B1D1D;
+  --ivory:         #FDF6EC;
+  --parchment:     #F5EDD8;
+  --terracotta:    #C4622D;
+  --teal:          #00695C;
+
+  /* Semantic */
+  --primary:       #1A237E;
+  --primary-dark:  #0D1657;
+  --primary-light: #3F51B5;
+  --accent:        #FF6B00;
+  --accent2:       #138808;
+  --surface:       #FFFFFF;
+  --surface2:      #FDF6EC;
+  --bg:            #FAF5EC;
+  --border:        #E8D5B0;
+  --text:          #1C1008;
+  --text-muted:    #6B5744;
+  --danger:        #C62828;
+  --success:       #2E7D32;
+  --shadow:        0 4px 24px rgba(26,35,126,0.12);
+  --shadow-lg:     0 12px 48px rgba(26,35,126,0.18);
+  --radius:        10px;
+  --radius-lg:     18px;
+  --radius-xl:     28px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── TRICOLOR TOP STRIPE ── */
+.tricolor-top {
+  height: 6px;
+  background: linear-gradient(to right,
+    var(--saffron-light) 0% 33.3%,
+    #ffffff 33.3% 66.6%,
+    var(--india-green) 66.6% 100%
+  );
+}
+
+/* ── ASHOKA CHAKRA SVG ── */
+.chakra-bg {
+  position: absolute;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+/* ── FOLK PATTERN BORDER ── */
+.folk-border {
+  height: 12px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--saffron) 0px, var(--saffron) 8px,
+    var(--gold) 8px, var(--gold) 16px,
+    var(--india-green) 16px, var(--india-green) 24px,
+    var(--ashoka-blue) 24px, var(--ashoka-blue) 32px
+  );
+  opacity: 0.7;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.15);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn:hover::before { opacity: 1; }
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--saffron) 0%, #E85D00 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(255,107,0,0.35);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255,107,0,0.45); }
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(26,35,126,0.3);
+}
+.btn-secondary:hover { transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--border);
+  color: var(--text);
+}
+.btn-outline:hover { border-color: var(--saffron); color: var(--saffron); }
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--danger) 0%, #8B0000 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(198,40,40,0.3);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--success) 0%, #1B5E20 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(46,125,50,0.3);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* ── FORM ELEMENTS ── */
+.form-group { margin-bottom: 20px; }
+
+.form-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: #fff;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--saffron);
+  box-shadow: 0 0 0 4px rgba(255,107,0,0.12);
+}
+
+.form-input::placeholder { color: #BBA99A; }
+
+.input-icon {
+  position: relative;
+}
+.input-icon i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+.input-icon .form-input { padding-left: 40px; }
+
+/* ── ALERT BOXES ── */
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.alert-error { background: #FFF3F3; color: var(--danger); border: 1px solid #FFCDD2; }
+.alert-success { background: var(--india-green-pale); color: var(--success); border: 1px solid #C8E6C9; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+}
+
+/* ── GOV HEADER ── */
+.gov-header {
+  background: #fff;
+  border-bottom: 3px solid var(--gold);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.gov-header::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 0; bottom: 0;
+  width: 200px;
+  background: linear-gradient(to left, rgba(255,153,51,0.06), transparent);
+  pointer-events: none;
+}
+
+.header-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.header-emblem {
+  width: 72px;
+  height: 72px;
+}
+
+.header-text-block {
+  border-left: 2px solid var(--border);
+  padding-left: 18px;
+}
+
+.header-hindi {
+  font-family: 'Tiro Devanagari Hindi', serif;
+  font-size: 1.1rem;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.header-title-main {
+  font-family: 'Yatra One', cursive;
+  font-size: 1.6rem;
+  color: var(--primary);
+  letter-spacing: 0.02em;
+}
+
+.header-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.header-flag {
+  height: 48px;
+  width: auto;
+}
+
+/* ── NAVBAR ── */
+.main-nav {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(26,35,126,0.25);
+}
+
+.main-nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--saffron-light), var(--gold), var(--india-green));
+}
+
+.nav-link {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+  top: 0;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+  background: rgba(255,255,255,0.08);
+}
+
+.nav-spacer { flex: 1; }
+
+/* ── KONARK WHEEL BACKGROUND DECORATION ── */
+.konark-decoration {
+  position: absolute;
+  opacity: 0.06;
+  animation: slowRotate 60s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes slowRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── MADHUBANI BORDER PATTERN ── */
+.madhubani-border {
+  position: relative;
+}
+
+.madhubani-border::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--saffron) 0, var(--saffron) 10px,
+    var(--gold) 10px, var(--gold) 20px,
+    var(--primary) 20px, var(--primary) 30px,
+    var(--india-green) 30px, var(--india-green) 40px
+  );
+}
+
+/* ── SECTION HEADINGS ── */
+.section-title {
+  font-family: 'Yatra One', cursive;
+  font-size: 1.4rem;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-title::before {
+  content: '';
+  width: 4px;
+  height: 28px;
+  background: linear-gradient(to bottom, var(--saffron), var(--gold));
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── LOADING ── */
+.loading-shimmer {
+  background: linear-gradient(90deg, #f0ead0 25%, #e8dfc8 50%, #f0ead0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── STATUS BADGES ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.badge-active { background: var(--india-green-pale); color: var(--success); }
+.badge-upcoming { background: var(--gold-pale); color: #B45309; }
+.badge-ended { background: #F5F5F5; color: #757575; }
+.badge-admin { background: var(--saffron-pale); color: var(--saffron); }
+.badge-pending { background: #FFF3E0; color: #E65100; }
+.badge-approved { background: var(--india-green-pale); color: var(--success); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--saffron); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .gov-header { padding: 12px 20px; }
+  .main-nav { padding: 0 16px; overflow-x: auto; }
+  .header-title-main { font-size: 1.2rem; }
+  .header-emblem { width: 52px; height: 52px; }
+}
