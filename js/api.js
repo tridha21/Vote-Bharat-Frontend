@@ -1,9 +1,10 @@
 // ─────────────────────────────────────────────
 //  VoteBharat — Shared API Utility
-//  Base URL: http://localhost:8080/api
+//  Base URL: http://localhost:8090/api
 // ─────────────────────────────────────────────
 
 const API_BASE = 'http://localhost:8080/api';
+const LOCATION_BASE = 'http://localhost:8084/api';
 
 /** Store JWT token */
 function saveToken(token) { localStorage.setItem('vs_token', token); }
@@ -30,6 +31,13 @@ async function apiFetch(path, options = {}) {
     throw new Error(json.message || `HTTP ${res.status}`);
   }
   return json; // { success: true, data: ..., message: ... }
+
+}
+
+async function locationFetch(path) {
+  const res = await fetch(LOCATION_BASE + path);
+  if (!res.ok) throw new Error(`Location API error: HTTP ${res.status}`);
+  return res.json();
 }
 
 /** Redirect to login if not authenticated */

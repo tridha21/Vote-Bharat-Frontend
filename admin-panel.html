@@ -1,26 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin Panel — VoteBharat</title>
   <link rel="stylesheet" href="css/style.css" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="stylesheet" href="css/admin-panel.css">
 </head>
-
 <body class="dashboard-page">
+
   <nav class="navbar">
     <div class="logo"><i class="fa-solid fa-vote-yea"></i> VoteBharat <span class="admin-tag">Admin</span></div>
     <div class="nav-links">
       <a href="upload-aadhaar.html" class="btn btn-outline"><i class="fa-solid fa-id-card"></i> Aadhaar DB</a>
       <a href="results.html" class="btn btn-outline"><i class="fa-solid fa-chart-pie"></i> Results</a>
-      <button onclick="logoutUser()" class="btn btn-danger"><i class="fa-solid fa-right-from-bracket"></i>
-        Logout</button>
+      <button onclick="logoutUser()" class="btn btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
     </div>
   </nav>
 
@@ -30,141 +26,133 @@
       <p>Manage elections, candidates and voters</p>
     </div>
 
-    <!-- Stats -->
+    <!-- Stats (voter approval card removed) -->
     <div class="admin-stats">
       <div class="stat-card"><span id="total-elections">-</span><label>Elections</label></div>
       <div class="stat-card"><span id="total-candidates">-</span><label>Candidates</label></div>
       <div class="stat-card"><span id="total-votes">-</span><label>Total Votes</label></div>
-      <div class="stat-card pending-stat"><span id="total-pending">-</span><label>Pending Approvals</label></div>
+      <div class="stat-card"><span id="total-users">-</span><label>Registered Voters</label></div>
     </div>
 
-
-
-    <!-- Voter Approvals -->
-    <div class="admin-section">
-      <h2><i class="fa-solid fa-user-check"></i> Voter Approvals <span id="pending-count-badge" class="pending-badge" style="display:none;"></span></h2>
-      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">Review and approve/reject voter registrations before they can vote.</p>
-      <div id="pending-voters-list">
-        <p id="loading-pending"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</p>
-      </div>
-    </div>
-
-    <!-- Create Election -->
+    <!-- ── Create Election ─────────────────────────────────────────────── -->
     <div class="admin-section">
       <h2><i class="fa-solid fa-plus-circle"></i> Create New Election</h2>
       <div id="election-error" class="alert alert-error" style="display:none;"></div>
       <div id="election-success" class="alert alert-success" style="display:none;"></div>
-      <div class="form-row">
-        <div class="form-group"><label>Election Title</label><input type="text" id="election-title"
-            placeholder="e.g. Lok Sabha 2026, Khurda District Election" class="form-input" /></div>
-      </div>
+
       <div class="form-row">
         <div class="form-group">
-          <label>Election Type</label>
-          <select id="election-type" class="form-input" onchange="toggleStateSelect()">
-            <option value="national">National (All voters)</option>
-            <option value="state">State Level (Specific state only)</option>
-          </select>
-        </div>
-        <div class="form-group" id="state-select-group" style="display:none;">
-          <label>Select State</label>
-          <select id="election-state" class="form-input">
-            <option value="">-- Select State --</option>
-            <option>Andaman and Nicobar Islands</option>
-            <option>Andhra Pradesh</option>
-            <option>Arunachal Pradesh</option>
-            <option>Assam</option>
-            <option>Bihar</option>
-            <option>Chandigarh</option>
-            <option>Chhattisgarh</option>
-            <option>Dadra and Nagar Haveli and Daman and Diu</option>
-            <option>Delhi</option>
-            <option>Goa</option>
-            <option>Gujarat</option>
-            <option>Haryana</option>
-            <option>Himachal Pradesh</option>
-            <option>Jammu and Kashmir</option>
-            <option>Jharkhand</option>
-            <option>Karnataka</option>
-            <option>Kerala</option>
-            <option>Ladakh</option>
-            <option>Lakshadweep</option>
-            <option>Madhya Pradesh</option>
-            <option>Maharashtra</option>
-            <option>Manipur</option>
-            <option>Meghalaya</option>
-            <option>Mizoram</option>
-            <option>Nagaland</option>
-            <option>Odisha</option>
-            <option>Puducherry</option>
-            <option>Punjab</option>
-            <option>Rajasthan</option>
-            <option>Sikkim</option>
-            <option>Tamil Nadu</option>
-            <option>Telangana</option>
-            <option>Tripura</option>
-            <option>Uttar Pradesh</option>
-            <option>Uttarakhand</option>
-            <option>West Bengal</option>
-          </select>
+          <label>Election Title</label>
+          <input type="text" id="election-title" placeholder="e.g. Lok Sabha 2026, Khurda District Election" class="form-input" />
         </div>
       </div>
-      <div class="form-row">
 
-      </div>
       <div class="form-row">
-        <div class="form-group"><label>Start Date & Time</label><input type="datetime-local" id="start-time"
-            class="form-input" /></div>
-        <div class="form-group"><label>End Date & Time</label><input type="datetime-local" id="end-time"
-            class="form-input" /></div>
+        <div class="form-group">
+          <label>Select State</label>
+          <select id="election-state" class="form-input" onchange="loadDistricts()">
+            <option value="">-- Select State --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Election Level</label>
+          <select id="election-level" class="form-input" onchange="toggleDistrictBlockSelect()">
+            <option value="">-- Select Level --</option>
+            <option value="MP">MP (Lok Sabha)</option>
+            <option value="MLA">MLA (Vidhan Sabha)</option>
+          </select>
+        </div>
       </div>
-      <button onclick="createElection()" class="btn btn-primary" id="create-election-btn">Create Election</button>
+
+      <div class="form-row">
+        <div class="form-group" id="district-select-group" style="display:none;">
+          <label>Select District (PC)</label>
+          <select id="election-district" class="form-input" onchange="loadBlocks()">
+            <option value="">-- Select District --</option>
+          </select>
+        </div>
+        <div class="form-group" id="block-select-group" style="display:none;">
+          <label>Select Block / AC</label>
+          <select id="election-block" class="form-input">
+            <option value="">-- Select Block --</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Start Date &amp; Time</label>
+          <input type="datetime-local" id="start-time" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>End Date &amp; Time</label>
+          <input type="datetime-local" id="end-time" class="form-input" />
+        </div>
+      </div>
+
+      <button onclick="createElection()" class="btn btn-primary" id="create-election-btn">
+        <i class="fa-solid fa-plus"></i> Create Election
+      </button>
     </div>
 
-    <!-- Add Candidate -->
+    <!-- ── Add Candidate ──────────────────────────────────────────────── -->
     <div class="admin-section">
       <h2><i class="fa-solid fa-user-plus"></i> Add Candidate</h2>
       <div id="candidate-error" class="alert alert-error" style="display:none;"></div>
       <div id="candidate-success" class="alert alert-success" style="display:none;"></div>
+
       <div class="form-row">
-        <div class="form-group"><label>Select Election</label><select id="candidate-election" class="form-input">
+        <div class="form-group">
+          <label>Select Election</label>
+          <select id="candidate-election" class="form-input">
             <option value="">-- Select an Election --</option>
-          </select></div>
-        <div class="form-group"><label>Candidate Name</label><input type="text" id="candidate-name"
-            placeholder="Full name" class="form-input" /></div>
-        <div class="form-group"><label>Party / Position</label><input type="text" id="candidate-party"
-            placeholder="e.g. BJP, AAP, INC" class="form-input" /></div>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Candidate Name</label>
+          <input type="text" id="candidate-name" placeholder="Full name" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label>Party / Position</label>
+          <input type="text" id="candidate-party" placeholder="e.g. BJP, AAP, INC" class="form-input" />
+        </div>
       </div>
+
       <div class="form-row">
         <div class="form-group">
           <label>Party Symbol Image</label>
           <div class="symbol-upload-area" onclick="document.getElementById('symbol-file').click()">
-            <img id="symbol-preview" src="" alt=""
-              style="display:none; width:60px; height:60px; object-fit:contain; border-radius:8px;" />
+            <img id="symbol-preview" src="" alt="" style="display:none; width:60px; height:60px; object-fit:contain; border-radius:8px;" />
             <span id="symbol-placeholder"><i class="fa-solid fa-image"></i> Click to upload party symbol</span>
-            <input type="file" id="symbol-file" accept="image/*" style="display:none;"
-              onchange="previewSymbol(event)" />
+            <input type="file" id="symbol-file" accept="image/*" style="display:none;" onchange="previewSymbol(event)" />
           </div>
-          <small style="color:var(--text-muted); font-size:0.78rem;">PNG, JPG supported. Will be shown to
-            voters.</small>
+          <small style="color:var(--text-muted); font-size:0.78rem;">PNG, JPG supported. Shown to voters.</small>
         </div>
       </div>
-      <button onclick="addCandidate()" class="btn btn-primary" id="add-candidate-btn">Add Candidate</button>
+
+      <button onclick="addCandidate()" class="btn btn-primary" id="add-candidate-btn">
+        <i class="fa-solid fa-user-plus"></i> Add Candidate
+      </button>
     </div>
 
-    <!-- Manage All Voters -->
+    <!-- ── Manage Voters ──────────────────────────────────────────────── -->
     <div class="admin-section">
       <h2><i class="fa-solid fa-users"></i> Manage Voters</h2>
-      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">Update voter details or remove deceased voters.</p>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:20px;">
+        View voter details sourced from their Aadhaar record. Edit or remove voters as needed.
+      </p>
       <div style="position:relative;max-width:400px;margin-bottom:16px;">
         <i class="fa-solid fa-magnifying-glass" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);pointer-events:none;"></i>
-        <input type="text" id="voter-search" class="form-input" placeholder="Search by name or email..." oninput="filterVoters()" style="padding-left:40px;" />
+        <input type="text" id="voter-search" class="form-input"
+               placeholder="Search by name or email..."
+               oninput="filterVoters()"
+               style="padding-left:40px;" />
       </div>
       <p id="loading-voters"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</p>
       <div id="all-voters-list"></div>
     </div>
 
-    <!-- Elections Table -->
+    <!-- ── All Elections ──────────────────────────────────────────────── -->
     <div class="admin-section">
       <h2><i class="fa-solid fa-list-check"></i> All Elections</h2>
       <p id="loading-elections"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</p>
@@ -172,11 +160,15 @@
         <thead>
           <tr>
             <th>Title</th>
-            <th>Type</th>
+            <th>Level</th>
+            <th>State</th>
+            <th>District (PC)</th>
+            <th>Block (AC)</th>
             <th>Start</th>
             <th>End</th>
             <th>Status</th>
             <th>Candidates</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody id="elections-tbody"></tbody>
@@ -184,24 +176,40 @@
     </div>
   </div>
 
-  <!-- Edit Voter Modal -->
+  <!-- ── Edit Voter Modal ───────────────────────────────────────────────── -->
   <div id="edit-voter-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
-    <div style="background:var(--card-bg,#fff);border-radius:16px;padding:32px;width:90%;max-width:460px;box-shadow:0 8px 32px rgba(0,0,0,0.2);">
+    <div style="background:var(--surface,#fff);border-radius:16px;padding:32px;width:90%;max-width:480px;box-shadow:0 8px 32px rgba(0,0,0,0.2);max-height:90vh;overflow-y:auto;">
       <h3 style="margin-bottom:20px;"><i class="fa-solid fa-user-pen"></i> Edit Voter Details</h3>
       <input type="hidden" id="edit-voter-id" />
+
       <div class="form-group" style="margin-bottom:14px;">
         <label>Full Name</label>
         <input type="text" id="edit-name" class="form-input" placeholder="Full name" />
       </div>
+
       <div class="form-group" style="margin-bottom:14px;">
         <label>State</label>
-        <input type="text" id="edit-state" class="form-input" placeholder="State" />
+        <select id="edit-state" class="form-input" onchange="editLoadDistricts()">
+          <option value="">-- Select State --</option>
+        </select>
       </div>
+
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>District (PC)</label>
+        <select id="edit-district" class="form-input" onchange="editLoadBlocks()">
+          <option value="">-- Select District --</option>
+        </select>
+      </div>
+
       <div class="form-group" style="margin-bottom:20px;">
-        <label>District</label>
-        <input type="text" id="edit-district" class="form-input" placeholder="District" />
+        <label>Block (AC)</label>
+        <select id="edit-block" class="form-input">
+          <option value="">-- Select Block --</option>
+        </select>
       </div>
+
       <div id="edit-error" class="alert alert-error" style="display:none;margin-bottom:14px;"></div>
+
       <div style="display:flex;gap:10px;">
         <button onclick="saveVoterEdit()" class="btn btn-primary" id="save-edit-btn">Save Changes</button>
         <button onclick="closeEditModal()" class="btn btn-outline">Cancel</button>
@@ -212,5 +220,4 @@
   <script src="js/api.js"></script>
   <script src="js/admin-panel.js"></script>
 </body>
-
 </html>
